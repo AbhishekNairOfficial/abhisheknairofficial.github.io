@@ -176,8 +176,6 @@ const eslintConfig = [
       "@typescript-eslint/require-array-sort-compare": "error",
 
       // React Specific
-      // Existing next-themes hydration gate; new in eslint-plugin-react-hooks 7.
-      "react-hooks/set-state-in-effect": "off",
       "react/jsx-uses-react": "error",
       "react/jsx-uses-vars": "error",
       "react/no-children-prop": "error",
