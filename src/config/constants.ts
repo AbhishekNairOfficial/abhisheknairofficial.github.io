@@ -94,7 +94,7 @@ export const SYSTEMS_DIAGRAM_TITLE = 'Systems beyond the browser';
 /* eslint-enable no-warning-comments */
 
 export const SYSTEMS_DIAGRAM_DESCRIPTION =
-  'Experience delivering data-driven platforms and AI-enabled applications for enterprise clients including T-Mobile US, TOMRA, Albertsons, and Comcast.';
+  'A map from the browser through data and AI to device and cloud.';
 
 export const SYSTEMS_LAYER_BROWSER = 'Browser';
 export const SYSTEMS_LAYER_DEVICE = 'Device';
