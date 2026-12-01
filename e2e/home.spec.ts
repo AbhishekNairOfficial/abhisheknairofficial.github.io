@@ -70,4 +70,39 @@ test.describe('Home page', () => {
     await page.keyboard.press('Escape');
     await expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
   });
+
+  test('mobile menu dialog traps Tab and Shift+Tab, Escape restores trigger focus', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    const menuBtn = page.getByRole('button', { name: /open menu|close menu/i });
+    await menuBtn.click();
+
+    const dialog = page.getByRole('dialog', { name: /site menu/i });
+    await expect(dialog).toBeVisible();
+
+    const firstLink = dialog.getByRole('link', { name: /^work$/i });
+    const lastLink = dialog.getByRole('link', { name: /^resume$/i });
+    await expect(firstLink).toBeFocused();
+
+    const tabStops = dialog.getByRole('link');
+    const stopCount = await tabStops.count();
+    expect(stopCount).toBeGreaterThan(1);
+
+    for (let i = 0; i < stopCount + 2; i += 1) {
+      await page.keyboard.press('Tab');
+      await expect(dialog.locator(':focus')).toHaveCount(1);
+    }
+
+    await firstLink.focus();
+    await page.keyboard.press('Shift+Tab');
+    await expect(lastLink).toBeFocused();
+
+    await page.keyboard.press('Tab');
+    await expect(firstLink).toBeFocused();
+
+    await page.keyboard.press('Escape');
+    await expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
+    await expect(menuBtn).toBeFocused();
+  });
 });

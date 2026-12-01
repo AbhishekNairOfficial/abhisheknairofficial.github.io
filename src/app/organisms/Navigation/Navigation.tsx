@@ -59,18 +59,13 @@ export function Navigation() {
     }
 
     const getFocusable = (): HTMLElement[] => {
-      const fromDialog = Array.from(
+      return Array.from(
         dialog.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled])',
         ),
       ).filter((el) => {
         return !el.hasAttribute('aria-hidden');
       });
-      const menuBtn = menuButtonRef.current;
-      if (menuBtn) {
-        return [...fromDialog, menuBtn];
-      }
-      return fromDialog;
     };
 
     const first = getFocusable()[0];
