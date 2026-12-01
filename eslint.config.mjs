@@ -1,13 +1,10 @@
 import { dirname } from "path";
 import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
 
 const eslintConfig = [
   {
@@ -22,7 +19,8 @@ const eslintConfig = [
       "playwright.config.ts",
     ],
   },
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  ...nextVitals,
+  ...nextTs,
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
     languageOptions: {
@@ -178,6 +176,8 @@ const eslintConfig = [
       "@typescript-eslint/require-array-sort-compare": "error",
 
       // React Specific
+      // Existing next-themes hydration gate; new in eslint-plugin-react-hooks 7.
+      "react-hooks/set-state-in-effect": "off",
       "react/jsx-uses-react": "error",
       "react/jsx-uses-vars": "error",
       "react/no-children-prop": "error",
