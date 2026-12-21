@@ -20,6 +20,60 @@ test.describe('Home page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   });
 
+  test('renders Archivo Black, Inter, and JetBrains Mono instead of serif fallback', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+
+    const fonts = await page.evaluate(() => {
+      const firstFamily = (value: string) => {
+        return value.split(',')[0].trim().replace(/['"]/g, '');
+      };
+      const heading = document.querySelector('h1');
+      const wordmark = document.querySelector('.hero-band-primary');
+      const body = document.body;
+      const mono = document.querySelector('nav a');
+      const h1Family = heading ? getComputedStyle(heading).fontFamily : '';
+      const wordmarkFamily = wordmark ? getComputedStyle(wordmark).fontFamily : '';
+      const bodyFamily = getComputedStyle(body).fontFamily;
+      const monoFamily = mono ? getComputedStyle(mono).fontFamily : '';
+      const serifNames = /^(times|times new roman|georgia|serif)$/i;
+      return {
+        h1: h1Family,
+        wordmark: wordmarkFamily,
+        body: bodyFamily,
+        mono: monoFamily,
+        displayVar: getComputedStyle(document.documentElement)
+          .getPropertyValue('--font-display'),
+        sansVar: getComputedStyle(document.documentElement)
+          .getPropertyValue('--font-sans'),
+        archivoVar: getComputedStyle(document.documentElement)
+          .getPropertyValue('--font-archivo'),
+        loaded: {
+          archivoBlack: document.fonts.check('16px "Archivo Black"'),
+          inter: document.fonts.check('16px Inter'),
+          jetbrains: document.fonts.check('16px "JetBrains Mono"'),
+        },
+        serifFallback: {
+          h1: serifNames.test(firstFamily(h1Family || 'serif')),
+          body: serifNames.test(firstFamily(bodyFamily)),
+        },
+      };
+    });
+
+    expect(fonts.displayVar, 'display token').toMatch(/archivo black/i);
+    expect(fonts.sansVar, 'sans token').toMatch(/inter/i);
+    expect(fonts.archivoVar, 'archivo token').toMatch(/archivo/i);
+    expect(fonts.h1, 'h1 computed family').toMatch(/archivo black/i);
+    expect(fonts.wordmark, 'wordmark computed family').toMatch(/archivo black/i);
+    expect(fonts.body, 'body computed family').toMatch(/inter/i);
+    expect(fonts.mono, 'nav computed family').toMatch(/jetbrains mono/i);
+    expect(fonts.serifFallback.h1, 'h1 must not be serif').toBe(false);
+    expect(fonts.serifFallback.body, 'body must not be serif').toBe(false);
+    expect(fonts.loaded.archivoBlack).toBe(true);
+    expect(fonts.loaded.inter).toBe(true);
+    expect(fonts.loaded.jetbrains).toBe(true);
+  });
+
   test('resume link points to PDF', async ({ page }) => {
     await page.goto('/');
 

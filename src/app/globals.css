@@ -17,8 +17,8 @@
     --rule: #131416;
     --rule-subtle: rgba(19, 20, 22, 0.18);
     --font-display: var(--font-archivo-black), "Archivo Black", "Arial Black", sans-serif;
-    --font-sans: var(--font-inter), inter, system-ui, sans-serif;
-    --font-archivo: var(--font-archivo), archivo, "Helvetica Neue", sans-serif;
+    --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+    --font-archivo: var(--font-archivo-face), Archivo, "Helvetica Neue", sans-serif;
     --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
     --cell-size: clamp(56px, 8.3333vw, 112px);
     --max-width: 1344px;
@@ -259,6 +259,7 @@
     border-top: 2px solid var(--rule);
     border-bottom: 2px solid var(--rule);
     padding-block: clamp(12px, 1.8vw, 24px);
+    font-family: var(--font-display);
   }
 
   .hero-band {
@@ -272,14 +273,14 @@
   }
 
   .hero-band-primary {
-    font-size: min(21.4cqi, 17.5rem);
+    font-size: min(19.4cqi, 16rem);
     color: var(--ink);
     letter-spacing: -0.06em;
     white-space: nowrap;
   }
 
   .hero-band-accent {
-    font-size: min(14.6cqi, 12rem);
+    font-size: min(13.2cqi, 11rem);
     color: var(--accent-display);
     letter-spacing: -0.065em;
     white-space: nowrap;

@@ -30,7 +30,7 @@ const archivoBlack = ArchivoBlack({
 
 const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-archivo',
+  variable: '--font-archivo-face',
   axes: ['wdth'],
   display: 'swap',
 });
@@ -98,6 +98,7 @@ export default function RootLayout({
 
   return (
     <html
+      className={`${archivoBlack.variable} ${archivo.variable} ${inter.variable} ${jetBrainsMono.variable}`}
       lang="en"
       suppressHydrationWarning
     >
@@ -110,9 +111,7 @@ export default function RootLayout({
           type="application/ld+json"
         />
       </head>
-      <body
-        className={`${archivoBlack.variable} ${archivo.variable} ${inter.variable} ${jetBrainsMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <ThemeProvider>
           <a
             className="skip-link"

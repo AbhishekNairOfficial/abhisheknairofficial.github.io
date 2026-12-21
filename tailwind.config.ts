@@ -30,7 +30,7 @@ export default {
           'sans-serif',
         ],
         archivo: [
-          'var(--font-archivo)',
+          'var(--font-archivo-face)',
           'Archivo',
           'Helvetica Neue',
           'sans-serif',
