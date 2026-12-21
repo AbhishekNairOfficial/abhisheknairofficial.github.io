@@ -38,11 +38,11 @@ const Experience = () => {
       note={EXPERIENCE_SECTION_NOTE}
       title={EXPERIENCE_TITLE}
     >
-      <div className="flex flex-col border-t border-rule">
+      <div className="experience-sheet surface-vellum divide-y divide-rule border border-rule">
         {TIMELINE_DATA.map((item) => {
           return (
             <article
-              className="exp-row border-b border-rule-subtle bg-transparent py-7"
+              className="exp-row px-6 py-7"
               key={item.id}
             >
               <div className="exp-date col-span-12 pt-1 font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-muted desktop:col-span-3">
@@ -51,7 +51,7 @@ const Experience = () => {
                   {item.company}
                 </span>
               </div>
-              <div className="exp-content surface-vellum col-span-12 desktop:col-span-9">
+              <div className="exp-content col-span-12 desktop:col-span-9">
                 <h3 className="mb-2.5 font-archivo text-[clamp(20px,2.2vw,28px)] font-extrabold leading-[1.15] tracking-[-0.02em] text-foreground">
                   {item.role}
                 </h3>

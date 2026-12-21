@@ -67,10 +67,10 @@ function layerById(key: SystemKey) {
 
 function cardClassName(isActive: boolean): string {
   const base =
-    'surface-vellum flex flex-col gap-2.5 border p-5 text-left transition-colors hover:border-rule';
+    'surface-vellum flex flex-col gap-2.5 border p-5 text-left transition-colors';
   return isActive
     ? `${base} border-2 border-accent`
-    : `${base} border-grid`;
+    : `${base} border-rule`;
 }
 
 export function Systems() {

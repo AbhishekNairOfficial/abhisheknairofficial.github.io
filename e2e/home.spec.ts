@@ -119,9 +119,9 @@ test.describe('Home page', () => {
         const bio = document.querySelector('.hero-bio');
         const wordmark = document.querySelector('.hero-wordmark');
         const workCard = document.querySelector('#work article');
-        const expContent = document.querySelector('.exp-content');
+        const expSheet = document.querySelector('.experience-sheet');
         const mutedEl = document.querySelector('.exp-content .text-ink-muted');
-        if (!bio || !wordmark || !workCard || !expContent) {
+        if (!bio || !wordmark || !workCard || !expSheet) {
           return { ok: false as const };
         }
 
@@ -134,9 +134,17 @@ test.describe('Home page', () => {
         const gridLine = parseCssColor(root.getPropertyValue('--grid-line'));
         const wordmarkBg = getComputedStyle(wordmark).backgroundColor;
         const workBg = parseCssColor(getComputedStyle(workCard).backgroundColor);
-        const expBg = parseCssColor(getComputedStyle(expContent).backgroundColor);
+        const expBg = parseCssColor(getComputedStyle(expSheet).backgroundColor);
         const blur = `${getComputedStyle(bio).backdropFilter} ${getComputedStyle(bio).webkitBackdropFilter}`;
         const theme = document.documentElement.getAttribute('data-theme');
+        const borderlessVellum = [...document.querySelectorAll('.surface-vellum')].flatMap((el) => {
+          const style = getComputedStyle(el);
+          const sides = ['Top', 'Right', 'Bottom', 'Left'] as const;
+          const missing = sides.some((side) => {
+            return Number.parseFloat(style[`border${side}Width`]) < 1;
+          });
+          return missing ? [el.className] : [];
+        });
 
         if (!vellum || !ink || !muted || !surface || !gridLine || !workBg || !expBg) {
           return { ok: false as const, theme, vellum, wordmarkBg, blur };
@@ -153,6 +161,8 @@ test.describe('Home page', () => {
           blur,
           workAlpha: workBg.a,
           expAlpha: expBg.a,
+          expSheetCount: document.querySelectorAll('#experience .experience-sheet').length,
+          borderlessVellum,
           isWhite: vellum.r === 255 && vellum.g === 255 && vellum.b === 255 && vellum.a === 1,
           contrastInkPaper: contrastRatio(ink, overPaper),
           contrastInkGrid: contrastRatio(ink, overGrid),
@@ -172,6 +182,8 @@ test.describe('Home page', () => {
       expect(report.vellum.a).toBeLessThan(1);
       expect(report.workAlpha).toBeLessThan(1);
       expect(report.expAlpha).toBeLessThan(1);
+      expect(report.expSheetCount).toBe(1);
+      expect(report.borderlessVellum).toEqual([]);
       expect(report.wordmarkBg).toMatch(/transparent|rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/i);
       expect(report.blur).toMatch(/blur\(2px\)/);
       expect(report.contrastInkPaper).toBeGreaterThanOrEqual(4.5);
@@ -197,6 +209,17 @@ test.describe('Home page', () => {
     await expect(experience.getByText(/^internal$/i)).toBeVisible();
     await expect(experience.getByText(/^albertsons$/i)).toBeVisible();
     await expect(experience.getByText(/^comcast$/i)).toBeVisible();
+    await expect(experience.getByText(/^Architected an executive analytics platform/)).toBeVisible();
+    await expect(experience.getByText(/^Built Databricks-based anomaly detection/)).toBeVisible();
+    await expect(experience.getByText(/^Led Azure service migration/)).toBeVisible();
+    await expect(experience.getByText(/^Owned UI and API architecture/)).toBeVisible();
+    await expect(experience.getByText(/^Designed and delivered an iPadOS application/)).toBeVisible();
+    await expect(experience.getByText(/^Developed technical interview frameworks/)).toBeVisible();
+    await expect(experience.getByText(/^Designed React\/Next\.js architecture/)).toBeVisible();
+    await expect(experience.getByText(/^Led MVP development/)).toBeVisible();
+    await expect(experience.getByText(/^Developed executive decision-support dashboards/)).toBeVisible();
+    await expect(experience.locator('.experience-sheet')).toHaveCount(1);
+    await expect(experience.locator('.exp-content.surface-vellum')).toHaveCount(0);
   });
 
   test('selected work cards in a desktop row share height', async ({ page }) => {
