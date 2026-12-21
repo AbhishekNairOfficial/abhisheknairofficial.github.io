@@ -40,7 +40,7 @@ function filterButtonClass(isActive: boolean): string {
 
 function WorkCard({ project }: { project: Project }) {
   return (
-    <article className="flex min-h-0 flex-1 flex-col border border-rule bg-transparent p-6">
+    <article className="surface-vellum flex min-h-0 flex-1 flex-col border border-rule p-6">
       <div className="flex min-h-12 shrink-0 items-start justify-between gap-3 border-b border-rule pb-3">
         <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-accent">
           {project.client}

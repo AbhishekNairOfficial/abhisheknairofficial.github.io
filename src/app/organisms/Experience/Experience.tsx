@@ -51,7 +51,7 @@ const Experience = () => {
                   {item.company}
                 </span>
               </div>
-              <div className="exp-content col-span-12 desktop:col-span-9">
+              <div className="exp-content surface-vellum col-span-12 desktop:col-span-9">
                 <h3 className="mb-2.5 font-archivo text-[clamp(20px,2.2vw,28px)] font-extrabold leading-[1.15] tracking-[-0.02em] text-foreground">
                   {item.role}
                 </h3>

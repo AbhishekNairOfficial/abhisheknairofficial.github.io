@@ -70,11 +70,11 @@ export function Hero() {
         </p>
 
         <div className="hero-body-grid mt-[clamp(28px,3.5vw,48px)] items-start">
-          <p className="hero-bio col-span-12 border border-rule bg-transparent px-6 py-5 text-[clamp(16px,1.25vw,18px)] leading-[1.7] text-foreground desktop:col-span-7">
+          <p className="hero-bio surface-vellum col-span-12 border border-rule px-6 py-5 text-[clamp(16px,1.25vw,18px)] leading-[1.7] text-foreground desktop:col-span-7">
             {HERO_INTRO}
           </p>
 
-          <div className="hero-actions-panel col-span-12 flex flex-col gap-4 border border-rule bg-transparent px-6 py-5 desktop:col-span-5">
+          <div className="hero-actions-panel surface-vellum col-span-12 flex flex-col gap-4 border border-rule px-6 py-5 desktop:col-span-5">
             <div className="flex justify-between gap-3 border-b border-rule-subtle pb-3 font-mono text-xs">
               <span className="uppercase text-ink-muted">
                 {HERO_META_ROLE_LABEL}

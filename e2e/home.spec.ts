@@ -39,6 +39,152 @@ test.describe('Home page', () => {
     expect(accentSkew).toBeLessThan(8);
   });
 
+  test('framed panels use tracing-paper vellum, not opaque white', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+
+    const measure = async () => {
+      return page.evaluate(() => {
+        const parseAlpha = (raw: string | undefined) => {
+          if (raw === undefined) {
+            return 1;
+          }
+          const value = Number.parseFloat(raw);
+          return raw.includes('%') ? value / 100 : value;
+        };
+
+        const parseCssColor = (value: string) => {
+          const probe = document.createElement('span');
+          probe.style.color = value.trim();
+          document.body.appendChild(probe);
+          const resolved = getComputedStyle(probe).color;
+          probe.remove();
+
+          const srgb = resolved.match(
+            /color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\s*\)/i,
+          );
+          if (srgb) {
+            return {
+              r: Number(srgb[1]) * 255,
+              g: Number(srgb[2]) * 255,
+              b: Number(srgb[3]) * 255,
+              a: parseAlpha(srgb[4]),
+            };
+          }
+
+          const rgb = resolved.match(
+            /rgba?\(\s*([\d.]+)\s*[, ]\s*([\d.]+)\s*[, ]\s*([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)/i,
+          );
+          if (!rgb) {
+            return null;
+          }
+          return {
+            r: Number(rgb[1]),
+            g: Number(rgb[2]),
+            b: Number(rgb[3]),
+            a: parseAlpha(rgb[4]),
+          };
+        };
+
+        const channel = (value: number) => {
+          const scaled = value / 255;
+          return scaled <= 0.04045 ? scaled / 12.92 : ((scaled + 0.055) / 1.055) ** 2.4;
+        };
+
+        const luminance = (r: number, g: number, b: number) => {
+          return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+        };
+
+        const contrastRatio = (
+          fg: { r: number; g: number; b: number },
+          bg: { r: number; g: number; b: number },
+        ) => {
+          const lighter = Math.max(luminance(fg.r, fg.g, fg.b), luminance(bg.r, bg.g, bg.b));
+          const darker = Math.min(luminance(fg.r, fg.g, fg.b), luminance(bg.r, bg.g, bg.b));
+          return (lighter + 0.05) / (darker + 0.05);
+        };
+
+        const composite = (
+          fg: { r: number; g: number; b: number; a: number },
+          bg: { r: number; g: number; b: number },
+        ) => {
+          return {
+            r: fg.r * fg.a + bg.r * (1 - fg.a),
+            g: fg.g * fg.a + bg.g * (1 - fg.a),
+            b: fg.b * fg.a + bg.b * (1 - fg.a),
+          };
+        };
+
+        const root = getComputedStyle(document.documentElement);
+        const bio = document.querySelector('.hero-bio');
+        const wordmark = document.querySelector('.hero-wordmark');
+        const workCard = document.querySelector('#work article');
+        const expContent = document.querySelector('.exp-content');
+        const mutedEl = document.querySelector('.exp-content .text-ink-muted');
+        if (!bio || !wordmark || !workCard || !expContent) {
+          return { ok: false as const };
+        }
+
+        const vellum = parseCssColor(getComputedStyle(bio).backgroundColor);
+        const ink = parseCssColor(getComputedStyle(bio).color);
+        const muted = parseCssColor(
+          mutedEl ? getComputedStyle(mutedEl).color : root.getPropertyValue('--ink-muted'),
+        );
+        const surface = parseCssColor(root.getPropertyValue('--surface'));
+        const gridLine = parseCssColor(root.getPropertyValue('--grid-line'));
+        const wordmarkBg = getComputedStyle(wordmark).backgroundColor;
+        const workBg = parseCssColor(getComputedStyle(workCard).backgroundColor);
+        const expBg = parseCssColor(getComputedStyle(expContent).backgroundColor);
+        const blur = `${getComputedStyle(bio).backdropFilter} ${getComputedStyle(bio).webkitBackdropFilter}`;
+        const theme = document.documentElement.getAttribute('data-theme');
+
+        if (!vellum || !ink || !muted || !surface || !gridLine || !workBg || !expBg) {
+          return { ok: false as const, theme, vellum, wordmarkBg, blur };
+        }
+
+        const overPaper = composite(vellum, surface);
+        const overGrid = composite(vellum, gridLine);
+
+        return {
+          ok: true as const,
+          theme,
+          vellum,
+          wordmarkBg,
+          blur,
+          workAlpha: workBg.a,
+          expAlpha: expBg.a,
+          isWhite: vellum.r === 255 && vellum.g === 255 && vellum.b === 255 && vellum.a === 1,
+          contrastInkPaper: contrastRatio(ink, overPaper),
+          contrastInkGrid: contrastRatio(ink, overGrid),
+          contrastMutedPaper: contrastRatio(muted, overPaper),
+          contrastMutedGrid: contrastRatio(muted, overGrid),
+        };
+      });
+    };
+
+    const assertVellum = async () => {
+      const report = await measure();
+      expect(report.ok, JSON.stringify(report)).toBe(true);
+      if (!report.ok) {
+        return;
+      }
+      expect(report.isWhite).toBe(false);
+      expect(report.vellum.a).toBeLessThan(1);
+      expect(report.workAlpha).toBeLessThan(1);
+      expect(report.expAlpha).toBeLessThan(1);
+      expect(report.wordmarkBg).toMatch(/transparent|rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/i);
+      expect(report.blur).toMatch(/blur\(2px\)/);
+      expect(report.contrastInkPaper).toBeGreaterThanOrEqual(4.5);
+      expect(report.contrastInkGrid).toBeGreaterThanOrEqual(4.5);
+      expect(report.contrastMutedPaper).toBeGreaterThanOrEqual(4.5);
+      expect(report.contrastMutedGrid).toBeGreaterThanOrEqual(4.5);
+    };
+
+    await assertVellum();
+    await page.getByRole('button', { name: /switch to (light|dark) mode/i }).click();
+    await assertVellum();
+  });
+
   test('experience programs are labeled rows, not a wall of text', async ({ page }) => {
     await page.goto('/');
 

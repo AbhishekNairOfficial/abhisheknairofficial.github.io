@@ -20,7 +20,7 @@ export function Skills() {
         {SKILL_CATEGORIES.map((category) => {
           return (
             <div
-              className="border border-rule bg-transparent p-6"
+              className="surface-vellum border border-rule p-6"
               key={category.title}
             >
               <h3 className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.1em] text-accent">

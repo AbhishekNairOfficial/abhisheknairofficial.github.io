@@ -20,7 +20,7 @@ export function NowClients() {
       title={NOW_CLIENTS_TITLE}
     >
       <div className="two-col-band">
-        <div className="now-card col-span-12 flex flex-col justify-between gap-5 border border-rule bg-transparent p-6 desktop:col-span-5">
+        <div className="now-card surface-vellum col-span-12 flex flex-col justify-between gap-5 border border-rule p-6 desktop:col-span-5">
           <div>
             <h3 className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.1em] text-accent">
               {NOW_TITLE}
@@ -33,7 +33,7 @@ export function NowClients() {
         </div>
 
         <div
-          className="clients-panel col-span-12 border border-rule bg-transparent p-6 desktop:col-span-7"
+          className="clients-panel surface-vellum col-span-12 border border-rule p-6 desktop:col-span-7"
           id="clients"
         >
           <h3 className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.1em] text-accent">

@@ -100,6 +100,7 @@ export default {
         surface: {
           DEFAULT: 'var(--surface)',
           elevated: 'var(--surface-elevated)',
+          vellum: 'var(--surface-vellum)',
         },
         rule: {
           DEFAULT: 'var(--rule)',

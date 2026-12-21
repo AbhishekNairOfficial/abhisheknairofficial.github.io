@@ -6,6 +6,9 @@
   :root {
     --surface: #f3f2ee;
     --surface-elevated: #eae8e2;
+    --bg: var(--surface);
+    --surface-vellum: rgba(243, 242, 238, 0.78);
+    --surface-vellum: color-mix(in srgb, var(--bg) 78%, transparent);
     --ink: #131416;
     --ink-muted: #4a4d52;
     --accent: #c83a00;
@@ -46,6 +49,9 @@
   [data-theme="dark"] {
     --surface: #131416;
     --surface-elevated: #1b1d21;
+    --bg: var(--surface);
+    --surface-vellum: rgba(19, 20, 22, 0.78);
+    --surface-vellum: color-mix(in srgb, var(--bg) 78%, transparent);
     --ink: #f3f2ee;
     --ink-muted: #a9adb5;
     --accent: #ff4f00;
@@ -159,6 +165,16 @@
     max-width: var(--max-width);
     margin-inline: auto;
     padding-inline: clamp(16px, 3vw, 40px);
+  }
+
+  .surface-vellum {
+    background-color: var(--surface-vellum);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+
+  button.surface-vellum:hover {
+    background-color: color-mix(in srgb, var(--ink) 4%, var(--surface-vellum));
   }
 
   .site-header {

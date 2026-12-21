@@ -12,7 +12,7 @@ const LetsTalk = () => {
       id="contact"
     >
       <div className="site-container">
-        <div className="flex flex-wrap items-center justify-between gap-6 border-2 border-rule bg-transparent p-[clamp(24px,4vw,44px)]">
+        <div className="surface-vellum flex flex-wrap items-center justify-between gap-6 border-2 border-rule p-[clamp(24px,4vw,44px)]">
           <div>
             <h2 className="mb-2 font-archivo text-[clamp(26px,3vw,38px)] font-black uppercase tracking-[-0.02em] text-foreground">
               {CONTACT_TITLE}
