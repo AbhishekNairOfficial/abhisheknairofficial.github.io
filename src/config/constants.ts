@@ -447,4 +447,4 @@ export function copiedEmailMessage(email: string): string {
 export const THEME_TOGGLE_VISIBLE_LABEL = 'Theme';
 export const THEME_LABEL_DARK = 'Dark';
 export const THEME_LABEL_LIGHT = 'Light';
-export const THEME_STORAGE_KEY = 'theme-preference';
+export const THEME_STORAGE_KEY = 'theme';

@@ -15,10 +15,54 @@ import { NavigationMobileToolbar } from './NavigationMobileToolbar';
 
 const MENU_OVERLAY_DURATION = 0.2;
 
+function isShownControl(el: HTMLElement | null): el is HTMLElement {
+  if (!el) {
+    return false;
+  }
+  return el.tagName === 'BUTTON' && !el.hasAttribute('aria-hidden');
+}
+
+function dialogFocusables(dialog: HTMLElement): HTMLElement[] {
+  return Array.from(
+    dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+  ).filter((el) => {
+    return !el.hasAttribute('aria-hidden');
+  });
+}
+
+function menuTrapFocusables(
+  dialog: HTMLElement,
+  themeButton: HTMLElement | null,
+  menuButton: HTMLElement | null,
+): HTMLElement[] {
+  const headerControls = [themeButton, menuButton].filter(isShownControl);
+  return [...headerControls, ...dialogFocusables(dialog)];
+}
+
+function cycleMenuFocus(event: KeyboardEvent, list: HTMLElement[]): void {
+  if (list.length === 0) {
+    return;
+  }
+  const firstEl = list[0];
+  const lastEl = list[list.length - 1];
+  if (event.shiftKey) {
+    if (document.activeElement === firstEl) {
+      event.preventDefault();
+      lastEl.focus();
+    }
+    return;
+  }
+  if (document.activeElement === lastEl) {
+    event.preventDefault();
+    firstEl.focus();
+  }
+}
+
 export function Navigation() {
   const reduceMotion = useReducedMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const themeToggleRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -57,46 +101,23 @@ export function Navigation() {
       return undefined;
     }
 
-    const getFocusable = (): HTMLElement[] => {
-      return Array.from(
-        dialog.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled])',
-        ),
-      ).filter((el) => {
-        return !el.hasAttribute('aria-hidden');
-      });
-    };
+    const firstLink = dialog.querySelector<HTMLElement>('a[href]');
+    firstLink?.focus();
 
-    const first = getFocusable()[0];
-    first?.focus();
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
         setMobileOpen(false);
         focusMenuButton();
         return;
       }
-      if (e.key !== 'Tab') {
+      if (event.key !== 'Tab') {
         return;
       }
-
-      const list = getFocusable();
-      if (list.length === 0) {
-        return;
-      }
-      const firstEl = list[0];
-      const lastEl = list[list.length - 1];
-
-      if (e.shiftKey) {
-        if (document.activeElement === firstEl) {
-          e.preventDefault();
-          lastEl.focus();
-        }
-      } else if (document.activeElement === lastEl) {
-        e.preventDefault();
-        firstEl.focus();
-      }
+      cycleMenuFocus(
+        event,
+        menuTrapFocusables(dialog, themeToggleRef.current, menuButtonRef.current),
+      );
     };
 
     document.addEventListener('keydown', onKeyDown);
@@ -131,7 +152,7 @@ export function Navigation() {
             <nav aria-label={NAVIGATION_LANDMARK_LABEL}>
               <NavigationDesktop />
             </nav>
-            <ThemeToggle />
+            <ThemeToggle buttonRef={themeToggleRef} />
             <NavigationMobileToolbar
               menuButtonRef={menuButtonRef}
               mobileOpen={mobileOpen}

@@ -8,9 +8,13 @@ import {
   THEME_LABEL_LIGHT,
   THEME_TOGGLE_VISIBLE_LABEL,
 } from '@/config/constants';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type RefObject } from 'react';
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  buttonRef?: RefObject<HTMLButtonElement | null>;
+}
+
+export function ThemeToggle({ buttonRef }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -40,6 +44,7 @@ export function ThemeToggle() {
       aria-pressed={isDark}
       className="inline-flex h-11 items-center gap-2 border border-rule bg-surface px-3 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:bg-ink hover:text-surface"
       onClick={handleToggle}
+      ref={buttonRef}
       type="button"
     >
       <span aria-hidden>

@@ -40,7 +40,7 @@ export function SystemsDiagram(props: SystemsDiagramProps) {
     <svg
       aria-label={SYSTEMS_SCHEMATIC_ARIA}
       className="schematic-svg h-auto w-full"
-      role="img"
+      role="group"
       viewBox="0 0 420 300"
     >
       <line

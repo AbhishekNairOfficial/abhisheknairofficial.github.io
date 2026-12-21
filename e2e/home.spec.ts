@@ -359,6 +359,15 @@ test.describe('Home page', () => {
     const toggle = page.getByRole('button', { name: /switch to (light|dark) mode/i });
     await expect(toggle).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-pressed', /true|false/);
+    await toggle.click();
+    const stored = await page.evaluate(() => {
+      return {
+        theme: window.localStorage.getItem('theme'),
+        legacy: window.localStorage.getItem('theme-preference'),
+      };
+    });
+    expect(stored.theme).toMatch(/^(light|dark)$/);
+    expect(stored.legacy).toBeNull();
   });
 
   test('work filters reduce the case-study grid', async ({ page }) => {
@@ -415,20 +424,24 @@ test.describe('Home page', () => {
 
     const firstLink = dialog.getByRole('link', { name: /^work$/i });
     const lastLink = dialog.getByRole('link', { name: /^resume$/i });
+    const closeBtn = page.getByRole('button', { name: /close menu/i });
+    const themeBtn = page.getByRole('button', { name: /switch to (light|dark) mode/i });
     await expect(firstLink).toBeFocused();
 
-    const tabStops = dialog.getByRole('link');
-    const stopCount = await tabStops.count();
-    expect(stopCount).toBeGreaterThan(1);
+    await page.keyboard.press('Shift+Tab');
+    await expect(closeBtn).toBeFocused();
 
-    for (let i = 0; i < stopCount + 2; i += 1) {
-      await page.keyboard.press('Tab');
-      await expect(dialog.locator(':focus')).toHaveCount(1);
-    }
+    await page.keyboard.press('Shift+Tab');
+    await expect(themeBtn).toBeFocused();
 
-    await firstLink.focus();
     await page.keyboard.press('Shift+Tab');
     await expect(lastLink).toBeFocused();
+
+    await page.keyboard.press('Tab');
+    await expect(themeBtn).toBeFocused();
+
+    await page.keyboard.press('Tab');
+    await expect(closeBtn).toBeFocused();
 
     await page.keyboard.press('Tab');
     await expect(firstLink).toBeFocused();
