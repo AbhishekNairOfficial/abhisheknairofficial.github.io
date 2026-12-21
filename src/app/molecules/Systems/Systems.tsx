@@ -67,9 +67,9 @@ function layerById(key: SystemKey) {
 
 function cardClassName(isActive: boolean): string {
   const base =
-    'flex flex-col gap-2.5 border bg-surface p-5 text-left transition-colors hover:border-rule';
+    'flex flex-col gap-2.5 border bg-transparent p-5 text-left transition-colors hover:border-rule hover:bg-[color-mix(in_srgb,var(--ink)_4%,transparent)]';
   return isActive
-    ? `${base} border-2 border-accent bg-surface-elevated`
+    ? `${base} border-2 border-accent`
     : `${base} border-grid`;
 }
 
@@ -102,7 +102,7 @@ export function Systems() {
       title={SYSTEMS_DIAGRAM_TITLE}
     >
       <div className="systems-grid items-stretch">
-        <div className="schematic-box col-span-12 flex flex-col justify-between gap-4 border border-rule bg-surface p-6 desktop:col-span-5">
+        <div className="schematic-box col-span-12 flex flex-col justify-between gap-4 border border-rule bg-transparent p-6 desktop:col-span-5">
           <p className="m-0 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
             {SYSTEMS_SELECT_CAPTION}
           </p>

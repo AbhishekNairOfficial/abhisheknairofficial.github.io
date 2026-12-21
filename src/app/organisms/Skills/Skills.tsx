@@ -6,7 +6,7 @@ import {
 } from '@/config/constants';
 
 const skillChipClassName =
-  'inline-block border border-grid bg-surface-elevated px-2.5 py-1.5 font-mono text-xs text-foreground';
+  'inline-block border border-grid bg-transparent px-2.5 py-1.5 font-mono text-xs text-foreground';
 
 export function Skills() {
   return (
@@ -20,7 +20,7 @@ export function Skills() {
         {SKILL_CATEGORIES.map((category) => {
           return (
             <div
-              className="border border-rule bg-surface p-6"
+              className="border border-rule bg-transparent p-6"
               key={category.title}
             >
               <h3 className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.1em] text-accent">

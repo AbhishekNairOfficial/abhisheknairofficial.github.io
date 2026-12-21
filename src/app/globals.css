@@ -13,7 +13,7 @@
     --accent-mark: #ff4f00;
     --accent-ink: #f3f2ee;
     --grid-line: #9cc8df;
-    --grid-line-soft: rgba(156, 200, 223, 0.82);
+    --grid-line-soft: rgba(156, 200, 223, 0.36);
     --rule: #131416;
     --rule-subtle: rgba(19, 20, 22, 0.18);
     --font-display: var(--font-archivo-black), "Archivo Black", "Arial Black", sans-serif;
@@ -53,7 +53,7 @@
     --accent-mark: #ff4f00;
     --accent-ink: #131416;
     --grid-line: rgba(156, 200, 223, 0.34);
-    --grid-line-soft: rgba(156, 200, 223, 0.22);
+    --grid-line-soft: rgba(156, 200, 223, 0.14);
     --rule: #f3f2ee;
     --rule-subtle: rgba(243, 242, 238, 0.18);
   }
@@ -255,32 +255,37 @@
     margin: 0;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 2px;
+    width: 100%;
     border-top: 2px solid var(--rule);
     border-bottom: 2px solid var(--rule);
     padding-block: clamp(12px, 1.8vw, 24px);
     font-family: var(--font-display);
+    text-align: center;
   }
 
   .hero-band {
     display: block;
+    width: 100%;
+    max-width: 100%;
     font-family: var(--font-display);
     font-weight: 400;
     text-transform: uppercase;
+    text-align: center;
     line-height: 0.82;
     letter-spacing: -0.05em;
-    word-break: break-word;
   }
 
   .hero-band-primary {
-    font-size: min(19.4cqi, 16rem);
+    font-size: clamp(2.35rem, 12.8cqi, 7.6rem);
     color: var(--ink);
     letter-spacing: -0.06em;
     white-space: nowrap;
   }
 
   .hero-band-accent {
-    font-size: min(13.2cqi, 11rem);
+    font-size: clamp(1.45rem, 8.7cqi, 5.2rem);
     color: var(--accent-display);
     letter-spacing: -0.065em;
     white-space: nowrap;
@@ -321,7 +326,7 @@
     border: 2px solid var(--rule);
     border-radius: 0;
     cursor: pointer;
-    background: var(--surface);
+    background: transparent;
     color: var(--ink);
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
@@ -360,7 +365,7 @@
   }
 
   .schematic-svg .svg-node rect {
-    fill: var(--surface);
+    fill: transparent;
     stroke: var(--rule);
     stroke-width: 2;
   }

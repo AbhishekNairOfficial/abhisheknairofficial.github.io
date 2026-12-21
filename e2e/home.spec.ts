@@ -7,11 +7,78 @@ test.describe('Home page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Abhishek');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Panthalingal');
     await expect(page.getByText('Director, AI & Analytics Practice at Rhombuz LLC').first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^systems$/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /^experience$/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /selected work/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /^expertise$/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /^now$/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /^clients$/i })).toBeVisible();
+    await expect(page.getByText(/systems beyond the browser/i)).toHaveCount(0);
+  });
+
+  test('hero wordmark is centered inside the container', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+
+    const wordmark = page.locator('.hero-wordmark');
+    const primary = page.locator('.hero-band-primary');
+    const accent = page.locator('.hero-band-accent');
+    const box = await wordmark.boundingBox();
+    const primaryBox = await primary.boundingBox();
+    const accentBox = await accent.boundingBox();
+    expect(box && primaryBox && accentBox).toBeTruthy();
+    if (!box || !primaryBox || !accentBox) {
+      return;
+    }
+
+    expect(primaryBox.width).toBeLessThanOrEqual(box.width + 1);
+    expect(accentBox.width).toBeLessThanOrEqual(box.width + 1);
+    const primarySkew = Math.abs((primaryBox.x - box.x) - ((box.x + box.width) - (primaryBox.x + primaryBox.width)));
+    const accentSkew = Math.abs((accentBox.x - box.x) - ((box.x + box.width) - (accentBox.x + accentBox.width)));
+    expect(primarySkew).toBeLessThan(8);
+    expect(accentSkew).toBeLessThan(8);
+  });
+
+  test('experience programs are labeled rows, not a wall of text', async ({ page }) => {
+    await page.goto('/');
+
+    const experience = page.locator('#experience');
+    await expect(experience.getByText('T-Mobile — Executive Network Analytics')).toBeVisible();
+    await expect(experience.getByText('T-Mobile — AI & Anomaly Detection')).toBeVisible();
+    await expect(experience.getByText('T-Mobile — Cloud Engineering')).toBeVisible();
+    await expect(experience.getByText('T-Mobile — Supply Chain')).toBeVisible();
+    await expect(experience.getByText('TOMRA — Industrial Application')).toBeVisible();
+    await expect(experience.getByText(/^internal$/i)).toBeVisible();
+    await expect(experience.getByText(/^albertsons$/i)).toBeVisible();
+    await expect(experience.getByText(/^comcast$/i)).toBeVisible();
+  });
+
+  test('selected work cards in a desktop row share height', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+
+    const cards = page.locator('#work article:visible');
+    await expect(cards).toHaveCount(6);
+
+    const boxes = [];
+    const count = await cards.count();
+    for (let index = 0; index < count; index += 1) {
+      const box = await cards.nth(index).boundingBox();
+      expect(box).toBeTruthy();
+      if (box) {
+        boxes.push(box);
+      }
+    }
+
+    const pairStep = 2;
+    const maxDelta = 2;
+    for (let index = 0; index < boxes.length; index += pairStep) {
+      const left = boxes[index];
+      const right = boxes[index + 1];
+      expect(Math.abs(left.y - right.y)).toBeLessThan(maxDelta);
+      expect(Math.abs(left.height - right.height)).toBeLessThan(maxDelta);
+    }
   });
 
   test('has a single top-level heading', async ({ page }) => {

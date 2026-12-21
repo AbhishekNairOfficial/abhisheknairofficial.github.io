@@ -35,29 +35,27 @@ function filterButtonClass(isActive: boolean): string {
     'border px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.08em]';
   return isActive
     ? `${base} border-accent bg-accent text-accent-ink`
-    : `${base} border-rule bg-surface text-foreground`;
+    : `${base} border-rule bg-transparent text-foreground`;
 }
 
 function WorkCard({ project }: { project: Project }) {
   return (
-    <article className="flex flex-col justify-between gap-4 border border-rule bg-surface p-6">
-      <div>
-        <div className="flex items-baseline justify-between gap-3 border-b border-grid pb-3">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-accent">
-            {project.client}
-          </span>
-          <span className="text-right font-mono text-[11px] text-ink-muted">
-            {project.role}
-          </span>
-        </div>
-        <h3 className="mt-3.5 font-archivo text-[22px] font-extrabold leading-[1.2] tracking-[-0.02em] text-foreground">
-          {project.title}
-        </h3>
-        <p className="mt-2.5 text-[14.5px] leading-[1.65] text-foreground">
-          {project.summary}
-        </p>
+    <article className="flex min-h-0 flex-1 flex-col border border-rule bg-transparent p-6">
+      <div className="flex min-h-12 shrink-0 items-start justify-between gap-3 border-b border-rule pb-3">
+        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-accent">
+          {project.client}
+        </span>
+        <span className="text-right font-mono text-[11px] text-ink-muted">
+          {project.role}
+        </span>
       </div>
-      <p className="m-0 border-t border-rule-subtle pt-3 font-mono text-[11.5px] leading-normal text-ink-muted">
+      <h3 className="mt-3.5 shrink-0 font-archivo text-[22px] font-extrabold leading-[1.2] tracking-[-0.02em] text-foreground">
+        {project.title}
+      </h3>
+      <p className="mt-2.5 flex-1 text-[14.5px] leading-[1.65] text-foreground">
+        {project.summary}
+      </p>
+      <p className="mt-auto shrink-0 border-t border-rule-subtle pt-3 font-mono text-[11.5px] leading-normal text-ink-muted">
         {project.outcomes.join(' · ')}
       </p>
     </article>
@@ -120,13 +118,13 @@ const Work = () => {
           </button>
         ))}
       </div>
-      <div className="grid grid-cols-1 gap-5 desktop:grid-cols-2">
+      <div className="grid grid-cols-1 items-stretch gap-5 desktop:grid-cols-2">
         {PROJECTS.map((project) => {
           const domain = domainFor(project);
           const isVisible = filter === 'all' || domain === filter;
           return (
             <div
-              hidden={!isVisible}
+              className={isVisible ? 'flex min-h-0 flex-col' : 'hidden'}
               key={project.title}
             >
               <WorkCard project={project} />

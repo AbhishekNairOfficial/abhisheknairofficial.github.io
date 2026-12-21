@@ -88,10 +88,7 @@ export const HERO_INTRO =
 export const NOW_FOCUS =
   'Reports directly to the CEO and leads the AI & Analytics practice, including AI-led programs for Piktorlabs and development of Rhombuz’s Data Experience Workbench (DEW) platform.';
 
-/* eslint-disable no-warning-comments -- proposed copy pending owner confirmation */
-// TODO(owner): confirm
-export const SYSTEMS_DIAGRAM_TITLE = 'Systems beyond the browser';
-/* eslint-enable no-warning-comments */
+export const SYSTEMS_DIAGRAM_TITLE = 'Systems';
 
 export const SYSTEMS_DIAGRAM_DESCRIPTION =
   'A map from the browser through data and AI to device and cloud.';
@@ -393,7 +390,7 @@ export const HERO_META_ORG_LABEL = 'Organization';
 export const HERO_META_BASE_LABEL = 'Base';
 export const HERO_SUBLINE_SEGMENTS = [
   'director, ai & analytics practice',
-  'systems beyond the browser',
+  'rhombuz llc',
   'bellevue, wa',
 ] as const;
 export const HERO_ORG = TIMELINE_DATA[0].company;
