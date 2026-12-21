@@ -5,12 +5,19 @@ test.describe('Home page', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Abhishek');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Panthalingal');
     await expect(page.getByText('Director, AI & Analytics Practice at Rhombuz LLC').first()).toBeVisible();
     await expect(page.getByRole('heading', { name: /^experience$/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /^work$/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /selected work/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /^expertise$/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /^now$/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /^clients$/i })).toBeVisible();
+  });
+
+  test('has a single top-level heading', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   });
 
   test('resume link points to PDF', async ({ page }) => {
@@ -26,8 +33,9 @@ test.describe('Home page', () => {
     await page.goto('/');
 
     const skipLink = page.getByRole('link', { name: /skip to main content/i });
-    await expect(skipLink).toBeVisible();
     await expect(skipLink).toHaveAttribute('href', '#main');
+    await skipLink.focus();
+    await expect(skipLink).toBeVisible();
   });
 
   test('brand link targets main content', async ({ page }) => {
@@ -53,6 +61,40 @@ test.describe('Home page', () => {
 
     const social = page.getByRole('link', { name: /opens in new tab/i });
     await expect(social.first()).toBeVisible();
+  });
+
+  test('theme toggle exposes pressed state', async ({ page }) => {
+    await page.goto('/');
+
+    const toggle = page.getByRole('button', { name: /switch to (light|dark) mode/i });
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-pressed', /true|false/);
+  });
+
+  test('work filters reduce the case-study grid', async ({ page }) => {
+    await page.goto('/');
+
+    const cards = page.locator('#work article');
+    await expect(cards).toHaveCount(6);
+
+    await page.getByRole('button', { name: /ai & data/i }).click();
+    await expect(page.locator('#work article:visible')).toHaveCount(3);
+
+    await page.getByRole('button', { name: /all/i }).click();
+    await expect(page.locator('#work article:visible')).toHaveCount(6);
+  });
+
+  test('does not overflow horizontally at key breakpoints', async ({ page }) => {
+    const widths = [375, 768, 1024, 1440];
+    await page.goto('/');
+
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      const overflow = await page.evaluate(() => {
+        return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      });
+      expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(1);
+    }
   });
 
   test('mobile menu exposes dialog semantics and Escape closes it', async ({ page }) => {

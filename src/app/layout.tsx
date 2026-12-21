@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import {
-  DM_Serif_Display as DMSerifDisplay,
+  Archivo,
+  Archivo_Black as ArchivoBlack,
+  Inter,
   JetBrains_Mono as JetBrainsMono,
-  Plus_Jakarta_Sans as PlusJakartaSans,
 } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
@@ -17,24 +18,34 @@ import {
   OG_IMAGE_SIZE,
   SAME_AS_PROFILE_URLS,
   SKIP_TO_MAIN_LABEL,
+  THEME_STORAGE_KEY,
 } from '@/config/constants';
 
-const dmSerifDisplay = DMSerifDisplay({
+const archivoBlack = ArchivoBlack({
   subsets: ['latin'],
-  variable: '--font-dm-serif-display',
+  variable: '--font-archivo-black',
   weight: '400',
+  display: 'swap',
 });
 
-const plusJakartaSans = PlusJakartaSans({
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-plus-jakarta',
-  weight: ['400', '500', '600', '700'],
+  variable: '--font-archivo',
+  axes: ['wdth'],
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
 });
 
 const jetBrainsMono = JetBrainsMono({
-  weight: ['400', '500'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-jetbrains-mono',
   subsets: ['latin'],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -67,7 +78,7 @@ export const metadata: Metadata = {
   },
 };
 
-const THEME_INIT_SCRIPT = '(function(){try{var t=localStorage.getItem(\'theme\');if(t===\'light\'||t===\'dark\'){document.documentElement.classList.add(t);}else{document.documentElement.classList.add(\'dark\');}}catch(e){document.documentElement.classList.add(\'dark\');}})();';
+const THEME_INIT_SCRIPT = `(function(){try{var saved=localStorage.getItem('${THEME_STORAGE_KEY}');var systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=saved==='light'||saved==='dark'?saved:(systemDark?'dark':'light');document.documentElement.setAttribute('data-theme',resolved);}catch(e){var fallbackDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',fallbackDark?'dark':'light');}})();`;
 
 export default function RootLayout({
   children,
@@ -100,12 +111,11 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${dmSerifDisplay.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable} antialiased`}
+        className={`${archivoBlack.variable} ${archivo.variable} ${inter.variable} ${jetBrainsMono.variable} antialiased`}
       >
         <ThemeProvider>
-          <div className="noise-overlay" />
           <a
-            className="sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:m-0 focus:inline-flex focus:min-h-11 focus:w-auto focus:h-auto focus:overflow-visible focus:px-4 focus:py-2 focus:[clip:auto] focus:whitespace-normal focus:bg-primary focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+            className="skip-link"
             href="#main"
           >
             {SKIP_TO_MAIN_LABEL}

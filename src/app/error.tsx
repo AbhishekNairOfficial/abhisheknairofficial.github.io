@@ -13,15 +13,15 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center px-6">
-      <h1 className="text-2xl font-primary font-semibold mb-2">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-6 text-foreground">
+      <h1 className="mb-2 font-archivo text-2xl font-extrabold uppercase">
         {ERROR_PAGE_TITLE}
       </h1>
-      <p className="text-muted-foreground mb-6 text-center max-w-md">
+      <p className="mb-6 max-w-md text-center text-ink-muted">
         {ERROR_PAGE_DESCRIPTION}
       </p>
       <button
-        className="bg-primary px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-primary-foreground transition-colors hover:bg-primary/90"
+        className="btn btn-primary"
         onClick={reset}
         type="button"
       >

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import {
   NAME,
   NAVIGATION_LANDMARK_LABEL,
@@ -11,13 +12,11 @@ import { STAGGER_MOBILE_LINK } from '@/lib/motion';
 import { NavigationDesktop } from './NavigationDesktop';
 import { NavigationMobileDialog } from './NavigationMobileDialog';
 import { NavigationMobileToolbar } from './NavigationMobileToolbar';
-import { useNavigationScroll } from './useNavigationScroll';
 
 const MENU_OVERLAY_DURATION = 0.2;
 
 export function Navigation() {
   const reduceMotion = useReducedMotion();
-  const scrolled = useNavigationScroll();
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -114,32 +113,33 @@ export function Navigation() {
 
   return (
     <>
-      <nav
-        aria-label={NAVIGATION_LANDMARK_LABEL}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? 'bg-background/80 backdrop-blur-xl border-b border-border'
-            : 'bg-transparent'
-        }`}
-      >
-        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5 sm:px-6">
+      <div className="header-bar">
+        <div className="site-container flex h-full items-center justify-between gap-4">
           <a
             aria-label={brandBackToMainAriaLabel(NAME)}
-            className="text-sm font-medium text-foreground transition-colors hover:text-muted-foreground"
+            className="inline-flex items-center gap-2 font-display text-[15px] font-normal uppercase tracking-[0.14em] text-foreground"
             href="#main"
           >
+            <span
+              aria-hidden
+              className="brand-mark"
+            />
             {NAME.split(' ')[0]}
           </a>
 
-          <NavigationDesktop />
-
-          <NavigationMobileToolbar
-            menuButtonRef={menuButtonRef}
-            mobileOpen={mobileOpen}
-            onToggleMenu={handleToggleMobileMenu}
-          />
+          <div className="flex items-center gap-3">
+            <nav aria-label={NAVIGATION_LANDMARK_LABEL}>
+              <NavigationDesktop />
+            </nav>
+            <ThemeToggle />
+            <NavigationMobileToolbar
+              menuButtonRef={menuButtonRef}
+              mobileOpen={mobileOpen}
+              onToggleMenu={handleToggleMobileMenu}
+            />
+          </div>
         </div>
-      </nav>
+      </div>
 
       <NavigationMobileDialog
         dialogRef={dialogRef}

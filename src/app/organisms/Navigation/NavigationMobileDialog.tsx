@@ -10,9 +10,11 @@ import { MOBILE_MENU_DIALOG_ID } from './NavigationMobileToolbar';
 
 const MOBILE_LINK_INITIAL_Y = 20;
 
+const mobileLinkClassName =
+  'inline-flex min-h-11 w-full items-center border-b border-rule-subtle font-mono text-sm font-bold uppercase tracking-[0.08em] text-foreground';
+
 const mobileResumeClassName =
-  'inline-flex min-h-11 items-center mt-2 text-xl font-medium text-muted-foreground '
-  + 'transition-colors hover:text-foreground';
+  'inline-flex min-h-11 w-full items-center border-b border-rule-subtle font-mono text-sm font-bold uppercase tracking-[0.08em] text-ink-muted';
 
 interface NavigationMobileDialogProps {
   dialogRef: RefObject<HTMLDivElement | null>;
@@ -38,7 +40,7 @@ export function NavigationMobileDialog({
           animate={{ opacity: 1 }}
           aria-label={MOBILE_SITE_MENU_DIALOG_LABEL}
           aria-modal="true"
-          className="fixed inset-0 z-30 bg-background/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 md:hidden"
+          className="fixed inset-0 top-16 z-30 flex flex-col gap-1 bg-surface px-[clamp(16px,3vw,40px)] pb-10 pt-6 tablet:hidden"
           exit={{ opacity: 0 }}
           id={MOBILE_MENU_DIALOG_ID}
           initial={{ opacity: 0 }}
@@ -49,7 +51,7 @@ export function NavigationMobileDialog({
           {NAV_LINKS.map((link, i) => (
             <motion.a
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex min-h-11 items-center text-3xl font-medium text-foreground transition-colors hover:text-muted-foreground"
+              className={mobileLinkClassName}
               href={link.href}
               initial={
                 reduceMotion
