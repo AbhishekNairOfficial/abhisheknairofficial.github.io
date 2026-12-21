@@ -4,18 +4,34 @@ interface PageSectionProps {
   children: ReactNode;
   id: string;
   title: string;
+  index?: string;
+  note?: string;
 }
 
-export function PageSection({ children, id, title }: PageSectionProps) {
+export function PageSection(props: PageSectionProps) {
+  const { children, id, index, note, title } = props;
+
   return (
     <section
-      className="scroll-mt-20 border-t border-border py-16 md:py-24"
+      className="section-block"
       id={id}
     >
-      <div className="mx-auto max-w-3xl px-5 sm:px-6">
-        <h2 className="mb-10 font-mono text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-          {title}
-        </h2>
+      <div className="site-container">
+        <div className="section-header">
+          {index ? (
+            <span className="section-index">
+              {index}
+            </span>
+          ) : null}
+          <h2 className="section-title">
+            {title}
+          </h2>
+          {note ? (
+            <p className="section-note">
+              {note}
+            </p>
+          ) : null}
+        </div>
         {children}
       </div>
     </section>

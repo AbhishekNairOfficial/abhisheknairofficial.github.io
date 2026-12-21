@@ -88,10 +88,7 @@ export const HERO_INTRO =
 export const NOW_FOCUS =
   'Reports directly to the CEO and leads the AI & Analytics practice, including AI-led programs for Piktorlabs and development of Rhombuz’s Data Experience Workbench (DEW) platform.';
 
-/* eslint-disable no-warning-comments -- proposed copy pending owner confirmation */
-// TODO(owner): confirm
-export const SYSTEMS_DIAGRAM_TITLE = 'Systems beyond the browser';
-/* eslint-enable no-warning-comments */
+export const SYSTEMS_DIAGRAM_TITLE = 'Systems';
 
 export const SYSTEMS_DIAGRAM_DESCRIPTION =
   'A map from the browser through data and AI to device and cloud.';
@@ -385,3 +382,69 @@ export const OG_IMAGE_SIZE = { width: 1200, height: 630 };
 // ——— Meta ———
 export const META_TITLE = `${NAME} | ${JOB_TITLE}`;
 export const META_SITE_URL = 'https://www.abhisheknairofficial.com';
+
+// ——— Redesign chrome (visual labels only; biographical copy stays above) ———
+export const HERO_INDEX_LABEL = '00 / Portfolio & Practice';
+export const HERO_META_ROLE_LABEL = 'Current Role';
+export const HERO_META_ORG_LABEL = 'Organization';
+export const HERO_META_BASE_LABEL = 'Base';
+export const HERO_SUBLINE_SEGMENTS = [
+  'director, ai & analytics practice',
+  'rhombuz llc',
+  'bellevue, wa',
+] as const;
+export const HERO_ORG = TIMELINE_DATA[0].company;
+
+export const SECTION_INDEX_SYSTEMS = '01 // ARCHITECTURE';
+export const SECTION_INDEX_EXPERIENCE = '02 // CAREER';
+export const SECTION_INDEX_WORK = '03 // CASE STUDIES';
+export const SECTION_INDEX_SKILLS = '04 // CAPABILITIES';
+export const SECTION_INDEX_NOW = '05 // CURRENT & CLIENTS';
+
+export const SELECTED_WORK_TITLE = 'Selected Work';
+export const NOW_CLIENTS_TITLE = 'Now & Clients';
+export const EXPERIENCE_SECTION_NOTE = '2017 — Present // 5 Roles';
+
+export const WORK_FILTER_GROUP_LABEL = 'Filter case studies by domain';
+export const WORK_FILTER_ALL = 'All';
+export const WORK_FILTER_AI_DATA = 'AI & Data';
+export const WORK_FILTER_CLOUD_SUPPLY = 'Cloud & Supply Chain';
+export const WORK_FILTER_DEVICE_FRONTEND = 'Device & Frontend';
+
+export const PROJECT_DOMAIN = {
+  AI_DATA: 'ai-data',
+  PLATFORM: 'platform',
+  DEVICE_FRONTEND: 'device-frontend',
+} as const;
+
+export type ProjectDomain = (typeof PROJECT_DOMAIN)[keyof typeof PROJECT_DOMAIN];
+
+export const PROJECT_DOMAIN_BY_TITLE: Record<string, ProjectDomain> = {
+  'Data Experience Workbench (DEW)': PROJECT_DOMAIN.AI_DATA,
+  'Executive Network Analytics': PROJECT_DOMAIN.AI_DATA,
+  'AI & Anomaly Detection': PROJECT_DOMAIN.AI_DATA,
+  'Supply Chain Control Tower': PROJECT_DOMAIN.PLATFORM,
+  'Industrial Collection App': PROJECT_DOMAIN.DEVICE_FRONTEND,
+  'Enterprise Retail Frontend': PROJECT_DOMAIN.DEVICE_FRONTEND,
+};
+
+export const SYSTEMS_SELECT_CAPTION = 'Select a node to inspect the production system';
+export const SYSTEMS_ACTIVE_LAYER_PREFIX = 'Active layer:';
+export const SYSTEMS_SCHEMATIC_ARIA =
+  'Systems architecture diagram connecting Browser to Data / AI, branching to Device and Cloud';
+export const SYSTEMS_LAYER_CLIENT_BROWSER = 'Albertsons';
+export const SYSTEMS_LAYER_CLIENT_NETWORK = 'T-Mobile';
+export const SYSTEMS_LAYER_CLIENT_DEVICE = 'TOMRA';
+export const SYSTEMS_LAYER_CLIENT_CLOUD = 'T-Mobile';
+
+export const COPY_EMAIL_LABEL = 'Copy email';
+export const COPY_EMAIL_FAILED = 'Couldn’t copy email';
+
+export function copiedEmailMessage(email: string): string {
+  return `Copied ${email}`;
+}
+
+export const THEME_TOGGLE_VISIBLE_LABEL = 'Theme';
+export const THEME_LABEL_DARK = 'Dark';
+export const THEME_LABEL_LIGHT = 'Light';
+export const THEME_STORAGE_KEY = 'theme';

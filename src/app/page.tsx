@@ -5,8 +5,7 @@ import { Systems } from './molecules/Systems';
 import Experience from './organisms/Experience';
 import Work from './organisms/Work';
 import Skills from './organisms/Skills';
-import { Now } from './molecules/Now';
-import Clients from './molecules/Clients';
+import NowClients from './organisms/NowClients';
 import LetsTalk from './organisms/LetsTalk';
 import Footer from './organisms/Footer';
 
@@ -14,7 +13,7 @@ export const dynamic = 'force-static';
 
 const PortfolioPage = () => {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       <Header />
       <main id="main">
         <Hero />
@@ -22,8 +21,7 @@ const PortfolioPage = () => {
         <Experience />
         <Work />
         <Skills />
-        <Now />
-        <Clients />
+        <NowClients />
         <LetsTalk />
       </main>
       <Footer />

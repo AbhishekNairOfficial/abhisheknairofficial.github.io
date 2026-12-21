@@ -8,18 +8,18 @@ import {
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center px-6">
-      <p className="font-mono text-xs text-primary uppercase tracking-widest mb-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-6 text-foreground">
+      <p className="mb-4 font-mono text-xs uppercase tracking-widest text-accent">
         {NOT_FOUND_CODE}
       </p>
-      <h1 className="font-primary text-3xl sm:text-4xl font-semibold mb-4 text-center">
+      <h1 className="mb-4 text-center font-archivo text-3xl font-extrabold uppercase sm:text-4xl">
         {NOT_FOUND_TITLE}
       </h1>
-      <p className="text-muted-foreground text-center max-w-md mb-8">
+      <p className="mb-8 max-w-md text-center text-ink-muted">
         {NOT_FOUND_DESCRIPTION}
       </p>
       <Link
-        className="font-mono text-xs uppercase tracking-widest text-primary border-b border-primary hover:text-foreground hover:border-foreground transition-colors"
+        className="border-b-2 border-accent font-mono text-xs uppercase tracking-widest text-accent transition-colors hover:border-foreground hover:text-foreground"
         href="/"
       >
         {NOT_FOUND_BACK_HOME}

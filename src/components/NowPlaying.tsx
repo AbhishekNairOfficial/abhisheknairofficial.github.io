@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Music2 } from 'lucide-react';
 import {
   SPOTIFY_STATUS_BEFORE_TRACK,
   STATUS_LISTENING,
@@ -65,7 +64,7 @@ function TrackLabel({ data }: { data: SpotifyPayload }) {
   return (
     <a
       aria-label={spotifyTrackLinkAriaLabel(trackName)}
-      className="text-foreground underline-offset-4 hover:text-primary hover:underline"
+      className="text-foreground underline-offset-4 hover:text-accent hover:underline"
       href={data.songUrl}
       rel="noopener noreferrer"
       target="_blank"
@@ -143,12 +142,10 @@ export function NowPlaying() {
   }, []);
 
   return (
-    <p
-      className="flex min-h-11 items-center gap-2 text-sm leading-5 text-muted-foreground"
-    >
-      <Music2
+    <p className="inline-flex min-h-11 max-w-full items-center gap-2.5 border border-grid px-3.5 py-2.5 font-mono text-xs text-ink-muted">
+      <span
         aria-hidden
-        className="h-4 w-4 shrink-0 text-primary"
+        className="inline-block h-2 w-2 shrink-0 bg-accent-mark"
       />
       <span className="min-w-0 line-clamp-2">
         <NowPlayingBody

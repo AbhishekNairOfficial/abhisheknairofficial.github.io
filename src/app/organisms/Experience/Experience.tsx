@@ -1,44 +1,78 @@
 import { PageSection } from '@/app/molecules/PageSection';
-import { EXPERIENCE_TITLE, TIMELINE_DATA } from '@/config/constants';
+import {
+  EXPERIENCE_SECTION_NOTE,
+  EXPERIENCE_TITLE,
+  SECTION_INDEX_EXPERIENCE,
+  TIMELINE_DATA,
+} from '@/config/constants';
+import { parseExperienceHighlight } from '@/lib/experience';
+
+function HighlightItem({ text }: { text: string }) {
+  const parsed = parseExperienceHighlight(text);
+
+  if (parsed.label) {
+    return (
+      <li className="border-t border-rule-subtle py-3 first:border-t-0 first:pt-0">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-accent">
+          {parsed.label}
+        </p>
+        <p className="mt-1.5 text-[14.5px] leading-[1.65] text-ink-muted">
+          {parsed.detail}
+        </p>
+      </li>
+    );
+  }
+
+  return (
+    <li className="border-t border-rule-subtle py-3 text-[14.5px] leading-[1.65] text-ink-muted first:border-t-0 first:pt-0">
+      {parsed.detail}
+    </li>
+  );
+}
 
 const Experience = () => {
   return (
     <PageSection
       id="experience"
+      index={SECTION_INDEX_EXPERIENCE}
+      note={EXPERIENCE_SECTION_NOTE}
       title={EXPERIENCE_TITLE}
     >
-      <ol className="space-y-12">
+      <div className="experience-sheet surface-vellum divide-y divide-rule border border-rule">
         {TIMELINE_DATA.map((item) => {
           return (
-            <li key={item.id}>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            <article
+              className="exp-row px-6 py-7"
+              key={item.id}
+            >
+              <div className="exp-date col-span-12 pt-1 font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-muted desktop:col-span-3">
                 {item.period}
-              </p>
-              <h3 className="mt-2 text-balance font-display text-2xl tracking-tight text-foreground md:text-[1.85rem]">
-                {item.role}
-              </h3>
-              <p className="mt-1 text-sm text-primary">
-                {item.company}
-              </p>
-              <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-                {item.description}
-              </p>
-              <ul className="mt-4 list-disc space-y-2 pl-5">
-                {item.highlights.map((highlight) => {
-                  return (
-                    <li
-                      className="text-pretty text-sm leading-relaxed text-muted-foreground"
-                      key={highlight}
-                    >
-                      {highlight}
-                    </li>
-                  );
-                })}
-              </ul>
-            </li>
+                <span className="mt-1.5 block text-[13px] text-accent">
+                  {item.company}
+                </span>
+              </div>
+              <div className="exp-content col-span-12 desktop:col-span-9">
+                <h3 className="mb-2.5 font-archivo text-[clamp(20px,2.2vw,28px)] font-extrabold leading-[1.15] tracking-[-0.02em] text-foreground">
+                  {item.role}
+                </h3>
+                <p className="mb-4 text-base font-medium text-foreground">
+                  {item.description}
+                </p>
+                <ul>
+                  {item.highlights.map((highlight) => {
+                    return (
+                      <HighlightItem
+                        key={highlight}
+                        text={highlight}
+                      />
+                    );
+                  })}
+                </ul>
+              </div>
+            </article>
           );
         })}
-      </ol>
+      </div>
     </PageSection>
   );
 };

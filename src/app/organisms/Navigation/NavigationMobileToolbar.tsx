@@ -1,6 +1,4 @@
 import type { RefObject } from 'react';
-import { Menu, X } from 'lucide-react';
-import { ThemeToggle } from '@/components/ThemeToggle';
 import { MOBILE_MENU_CLOSE_LABEL, MOBILE_MENU_OPEN_LABEL } from '@/config/constants';
 
 const MOBILE_MENU_DIALOG_ID = 'mobile-site-menu';
@@ -17,30 +15,17 @@ export function NavigationMobileToolbar({
   onToggleMenu,
 }: NavigationMobileToolbarProps) {
   return (
-    <div className="flex items-center gap-1 md:hidden">
-      <ThemeToggle />
-      <button
-        aria-controls={MOBILE_MENU_DIALOG_ID}
-        aria-expanded={mobileOpen}
-        aria-label={mobileOpen ? MOBILE_MENU_CLOSE_LABEL : MOBILE_MENU_OPEN_LABEL}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground"
-        onClick={onToggleMenu}
-        ref={menuButtonRef}
-        type="button"
-      >
-        {mobileOpen ? (
-          <X
-            aria-hidden
-            className="h-5 w-5"
-          />
-        ) : (
-          <Menu
-            aria-hidden
-            className="h-5 w-5"
-          />
-        )}
-      </button>
-    </div>
+    <button
+      aria-controls={MOBILE_MENU_DIALOG_ID}
+      aria-expanded={mobileOpen}
+      aria-label={mobileOpen ? MOBILE_MENU_CLOSE_LABEL : MOBILE_MENU_OPEN_LABEL}
+      className="inline-flex h-11 items-center border border-rule bg-surface px-3 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-foreground tablet:hidden"
+      onClick={onToggleMenu}
+      ref={menuButtonRef}
+      type="button"
+    >
+      {mobileOpen ? MOBILE_MENU_CLOSE_LABEL : 'Menu'}
+    </button>
   );
 }
 

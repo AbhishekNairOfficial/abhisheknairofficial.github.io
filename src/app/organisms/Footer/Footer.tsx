@@ -7,22 +7,22 @@ import {
 } from '@/config/constants';
 
 const resumeClassName =
-  'inline-flex min-h-11 items-center px-2 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary';
+  'inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.08em] text-foreground transition-colors hover:text-accent';
 
 const Footer = () => {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-3xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p className="font-mono text-xs text-muted-foreground">
+    <footer className="site-container py-7 pb-10 font-mono text-xs text-ink-muted">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <p>
           &copy;
           {' '}
           {COPYRIGHT_YEAR}
           {' '}
           {NAME}
         </p>
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex flex-wrap items-center gap-5">
           <SocialLinks
-            className="flex items-center gap-1"
+            className="flex items-center gap-5"
             variant="footer"
           />
           <a

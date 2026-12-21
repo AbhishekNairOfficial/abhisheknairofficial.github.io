@@ -2,7 +2,7 @@ import type { Config } from 'tailwindcss';
 import tailwindcssAnimate from 'tailwindcss-animate';
 
 export default {
-  darkMode: ['class'],
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -14,26 +14,36 @@ export default {
       center: true,
       padding: '2rem',
       screens: {
-        '2xl': '1400px',
+        '2xl': '1344px',
       },
     },
     extend: {
+      screens: {
+        tablet: '721px',
+        desktop: '961px',
+      },
       fontFamily: {
         display: [
-          'var(--font-dm-serif-display)',
-          'DM Serif Display',
-          'Georgia',
-          'serif',
+          'var(--font-archivo-black)',
+          'Archivo Black',
+          'Arial Black',
+          'sans-serif',
+        ],
+        archivo: [
+          'var(--font-archivo-face)',
+          'Archivo',
+          'Helvetica Neue',
+          'sans-serif',
         ],
         primary: [
-          'var(--font-plus-jakarta)',
-          'Plus Jakarta Sans',
+          'var(--font-inter)',
+          'Inter',
           'system-ui',
           'sans-serif',
         ],
         sans: [
-          'var(--font-plus-jakarta)',
-          'Plus Jakarta Sans',
+          'var(--font-inter)',
+          'Inter',
           'system-ui',
           'sans-serif',
         ],
@@ -43,45 +53,74 @@ export default {
         'display-lg': ['3.25rem', { lineHeight: '1.08', letterSpacing: '-0.03em' }],
         'display-md': ['2.25rem', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
       },
+      maxWidth: {
+        grid: '1344px',
+      },
       colors: {
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
+        border: 'var(--grid-line)',
+        input: 'var(--rule)',
+        ring: 'var(--accent)',
+        background: 'var(--surface)',
+        foreground: 'var(--ink)',
         primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
+          DEFAULT: 'var(--accent)',
+          foreground: 'var(--accent-ink)',
         },
         secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
+          DEFAULT: 'var(--surface-elevated)',
+          foreground: 'var(--ink)',
         },
         destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))',
+          DEFAULT: 'var(--accent)',
+          foreground: 'var(--accent-ink)',
         },
         muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
+          DEFAULT: 'var(--surface-elevated)',
+          foreground: 'var(--ink-muted)',
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
+          DEFAULT: 'var(--accent)',
+          foreground: 'var(--accent-ink)',
+          display: 'var(--accent-display)',
+          mark: 'var(--accent-mark)',
+          ink: 'var(--accent-ink)',
         },
         popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))',
+          DEFAULT: 'var(--surface)',
+          foreground: 'var(--ink)',
         },
         card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))',
+          DEFAULT: 'var(--surface)',
+          foreground: 'var(--ink)',
+        },
+        ink: {
+          DEFAULT: 'var(--ink)',
+          muted: 'var(--ink-muted)',
+        },
+        surface: {
+          DEFAULT: 'var(--surface)',
+          elevated: 'var(--surface-elevated)',
+          vellum: 'var(--surface-vellum)',
+        },
+        rule: {
+          DEFAULT: 'var(--rule)',
+          subtle: 'var(--rule-subtle)',
+        },
+        grid: {
+          DEFAULT: 'var(--grid-line)',
+          soft: 'var(--grid-line-soft)',
         },
       },
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        none: '0px',
+        sm: '0px',
+        DEFAULT: '0px',
+        md: '0px',
+        lg: '0px',
+        xl: '0px',
+        '2xl': '0px',
+        '3xl': '0px',
+        full: '0px',
       },
       keyframes: {
         'accordion-down': {

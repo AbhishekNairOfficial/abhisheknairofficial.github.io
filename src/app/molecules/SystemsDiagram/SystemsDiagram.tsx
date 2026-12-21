@@ -1,229 +1,163 @@
-/* eslint-disable no-magic-numbers -- SVG geometry for the quiet systems illustration */
-import type { ReactNode } from 'react';
+import type { KeyboardEventHandler, MouseEventHandler } from 'react';
 import {
   SYSTEMS_LAYER_BROWSER,
   SYSTEMS_LAYER_CLOUD,
   SYSTEMS_LAYER_DEVICE,
   SYSTEMS_LAYER_NETWORK,
+  SYSTEMS_SCHEMATIC_ARIA,
 } from '@/config/constants';
 
-const VIEW_WIDTH = 400;
-const VIEW_HEIGHT = 320;
-const NODE_WIDTH = 152;
-const NODE_HEIGHT = 60;
-const NODE_RX = 14;
-const LABEL_X = 46;
-const LABEL_Y = 32;
-const CENTER_X = 200;
-const BROWSER_Y = 50;
-const NETWORK_Y = 152;
-const LEAF_Y = 266;
-const DEVICE_X = 96;
-const CLOUD_X = 304;
-const HALF_NODE_H = NODE_HEIGHT / 2;
-const BROWSER_BOTTOM = BROWSER_Y + HALF_NODE_H;
-const NETWORK_TOP = NETWORK_Y - HALF_NODE_H;
-const NETWORK_BOTTOM = NETWORK_Y + HALF_NODE_H;
-const LEAF_TOP = LEAF_Y - HALF_NODE_H;
+export type SystemKey = 'browser' | 'data' | 'device' | 'cloud';
 
-function nodeTransform(centerX: number, centerY: number): string {
-  const x = centerX - NODE_WIDTH / 2;
-  const y = centerY - NODE_HEIGHT / 2;
-  return `translate(${x} ${y})`;
+interface SystemsDiagramProps {
+  activeKey: SystemKey;
+  onActivate: MouseEventHandler<SVGGElement>;
+  onActivateKeyDown: KeyboardEventHandler<SVGGElement>;
 }
 
-interface DiagramNodeProps {
-  children: ReactNode;
-  className: string;
-  label: string;
-  transform: string;
+const NODE_LABELS: Record<SystemKey, string> = {
+  browser: SYSTEMS_LAYER_BROWSER,
+  data: SYSTEMS_LAYER_NETWORK,
+  device: SYSTEMS_LAYER_DEVICE,
+  cloud: SYSTEMS_LAYER_CLOUD,
+};
+
+function nodeClass(activeKey: SystemKey, key: SystemKey): string {
+  return activeKey === key ? 'svg-node active' : 'svg-node';
 }
 
-function DiagramNode({
-  children,
-  className,
-  label,
-  transform,
-}: DiagramNodeProps) {
-  return (
-    <g
-      className={`system-node ${className}`}
-      transform={transform}
-    >
-      <rect
-        className="node-shape"
-        height={NODE_HEIGHT}
-        rx={NODE_RX}
-        width={NODE_WIDTH}
-        x={0}
-        y={0}
-      />
-      {children}
-      <text
-        className="node-label"
-        dominantBaseline="middle"
-        x={LABEL_X}
-        y={LABEL_Y}
-      >
-        {label}
-      </text>
-    </g>
-  );
+function edgeClass(isActive: boolean): string {
+  return isActive ? 'svg-edge active' : 'svg-edge';
 }
 
-function BrowserIcon() {
-  return (
-    <g
-      className="node-icon-line"
-      transform="translate(16 20)"
-    >
-      <rect
-        height="16"
-        rx="2"
-        width="18"
-        x="0.5"
-        y="1"
-      />
-      <path d="M0.5 5.5 H18.5" />
-    </g>
-  );
-}
+export function SystemsDiagram(props: SystemsDiagramProps) {
+  const { activeKey, onActivate, onActivateKeyDown } = props;
+  const browserDataActive = activeKey === 'browser' || activeKey === 'data';
+  const dataDeviceActive = activeKey === 'data' || activeKey === 'device';
+  const dataCloudActive = activeKey === 'data' || activeKey === 'cloud';
 
-function DeviceIcon() {
-  return (
-    <g
-      className="node-icon-line"
-      transform="translate(18 18)"
-    >
-      <rect
-        height="20"
-        rx="2.5"
-        width="13"
-        x="0.5"
-        y="1"
-      />
-      <path d="M4.5 17.5 H9.5" />
-    </g>
-  );
-}
-
-function NetworkIcon() {
-  return (
-    <g
-      className="node-icon-line"
-      transform="translate(16 19)"
-    >
-      <circle
-        cx="9"
-        cy="3.5"
-        r="2"
-      />
-      <circle
-        cx="3.5"
-        cy="15"
-        r="2"
-      />
-      <circle
-        cx="14.5"
-        cy="15"
-        r="2"
-      />
-      <path d="M9 5.5 L9 9.5 M9 9.5 L4.8 13.2 M9 9.5 L13.2 13.2" />
-    </g>
-  );
-}
-
-function CloudIcon() {
-  return (
-    <g
-      className="node-icon-line"
-      transform="translate(15 20)"
-    >
-      <path d="M5 16 H15.5 A3.6 3.6 0 0 0 15.7 8.9 4.4 4.4 0 0 0 7.2 7.6 3.4 3.4 0 0 0 5 16 Z" />
-    </g>
-  );
-}
-
-function QuietPacket() {
-  const endY = NETWORK_TOP - BROWSER_BOTTOM;
-  return (
-    <g
-      aria-hidden="true"
-      className="data-packets"
-      transform={`translate(${CENTER_X} ${BROWSER_BOTTOM})`}
-    >
-      <circle
-        className="data-packet"
-        cx={0}
-        cy={0}
-        r={2.25}
-      >
-        <animateMotion
-          dur="6s"
-          path={`M0 0 L0 ${endY}`}
-          repeatCount="indefinite"
-          rotate="0"
-        />
-      </circle>
-    </g>
-  );
-}
-
-export function SystemsDiagram() {
   return (
     <svg
-      aria-hidden="true"
-      className="systems-diagram h-auto w-full max-w-[20rem]"
-      focusable="false"
-      height={VIEW_HEIGHT}
-      preserveAspectRatio="xMidYMid meet"
-      viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
-      width={VIEW_WIDTH}
+      aria-label={SYSTEMS_SCHEMATIC_ARIA}
+      className="schematic-svg h-auto w-full"
+      role="group"
+      viewBox="0 0 420 300"
     >
-      <path
-        className="system-edge"
-        d={`M${CENTER_X} ${BROWSER_BOTTOM} V${NETWORK_TOP}`}
-        fill="none"
+      <line
+        className={edgeClass(browserDataActive)}
+        x1="210"
+        x2="210"
+        y1="68"
+        y2="122"
       />
       <path
-        className="system-edge"
-        d={`M${CENTER_X} ${NETWORK_BOTTOM} L${DEVICE_X} ${LEAF_TOP}`}
-        fill="none"
+        className={edgeClass(dataDeviceActive)}
+        d="M 160 168 L 110 168 L 110 222"
       />
       <path
-        className="system-edge"
-        d={`M${CENTER_X} ${NETWORK_BOTTOM} L${CLOUD_X} ${LEAF_TOP}`}
-        fill="none"
+        className={edgeClass(dataCloudActive)}
+        d="M 260 168 L 310 168 L 310 222"
       />
-      <QuietPacket />
-      <DiagramNode
-        className="node-browser"
-        label={SYSTEMS_LAYER_BROWSER}
-        transform={nodeTransform(CENTER_X, BROWSER_Y)}
+
+      <g
+        aria-label={`Inspect ${NODE_LABELS.browser} system`}
+        aria-pressed={activeKey === 'browser'}
+        className={nodeClass(activeKey, 'browser')}
+        data-system="browser"
+        onClick={onActivate}
+        onKeyDown={onActivateKeyDown}
+        role="button"
+        tabIndex={0}
       >
-        <BrowserIcon />
-      </DiagramNode>
-      <DiagramNode
-        className="node-network"
-        label={SYSTEMS_LAYER_NETWORK}
-        transform={nodeTransform(CENTER_X, NETWORK_Y)}
+        <rect
+          height="48"
+          width="160"
+          x="130"
+          y="20"
+        />
+        <text
+          textAnchor="middle"
+          x="210"
+          y="49"
+        >
+          {NODE_LABELS.browser}
+        </text>
+      </g>
+
+      <g
+        aria-label={`Inspect ${NODE_LABELS.data} system`}
+        aria-pressed={activeKey === 'data'}
+        className={nodeClass(activeKey, 'data')}
+        data-system="data"
+        onClick={onActivate}
+        onKeyDown={onActivateKeyDown}
+        role="button"
+        tabIndex={0}
       >
-        <NetworkIcon />
-      </DiagramNode>
-      <DiagramNode
-        className="node-device"
-        label={SYSTEMS_LAYER_DEVICE}
-        transform={nodeTransform(DEVICE_X, LEAF_Y)}
+        <rect
+          height="48"
+          width="160"
+          x="130"
+          y="122"
+        />
+        <text
+          textAnchor="middle"
+          x="210"
+          y="151"
+        >
+          {NODE_LABELS.data}
+        </text>
+      </g>
+
+      <g
+        aria-label={`Inspect ${NODE_LABELS.device} system`}
+        aria-pressed={activeKey === 'device'}
+        className={nodeClass(activeKey, 'device')}
+        data-system="device"
+        onClick={onActivate}
+        onKeyDown={onActivateKeyDown}
+        role="button"
+        tabIndex={0}
       >
-        <DeviceIcon />
-      </DiagramNode>
-      <DiagramNode
-        className="node-cloud"
-        label={SYSTEMS_LAYER_CLOUD}
-        transform={nodeTransform(CLOUD_X, LEAF_Y)}
+        <rect
+          height="48"
+          width="160"
+          x="30"
+          y="222"
+        />
+        <text
+          textAnchor="middle"
+          x="110"
+          y="251"
+        >
+          {NODE_LABELS.device}
+        </text>
+      </g>
+
+      <g
+        aria-label={`Inspect ${NODE_LABELS.cloud} system`}
+        aria-pressed={activeKey === 'cloud'}
+        className={nodeClass(activeKey, 'cloud')}
+        data-system="cloud"
+        onClick={onActivate}
+        onKeyDown={onActivateKeyDown}
+        role="button"
+        tabIndex={0}
       >
-        <CloudIcon />
-      </DiagramNode>
+        <rect
+          height="48"
+          width="160"
+          x="230"
+          y="222"
+        />
+        <text
+          textAnchor="middle"
+          x="310"
+          y="251"
+        >
+          {NODE_LABELS.cloud}
+        </text>
+      </g>
     </svg>
   );
 }

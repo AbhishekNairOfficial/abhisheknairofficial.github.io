@@ -1,41 +1,38 @@
-import { Mail } from 'lucide-react';
-import { PageSection } from '@/app/molecules/PageSection';
-import { SocialLinks } from '@/components/SocialLinks';
+import { CopyEmailButton } from '@/components/CopyEmailButton';
 import {
   CONTACT_EMAIL,
   CONTACT_TEXT,
   CONTACT_TITLE,
 } from '@/config/constants';
 
-const mailClassName =
-  'inline-flex min-h-11 items-center gap-3 bg-primary px-6 font-mono text-sm text-primary-foreground transition-colors hover:bg-primary/90';
-
 const LetsTalk = () => {
   return (
-    <PageSection
+    <section
+      className="section-block border-b-0"
       id="contact"
-      title={CONTACT_TITLE}
     >
-      <p className="mb-10 text-pretty leading-relaxed text-muted-foreground">
-        {CONTACT_TEXT}
-      </p>
-      <a
-        className={mailClassName}
-        href={`mailto:${CONTACT_EMAIL}`}
-      >
-        <Mail
-          aria-hidden
-          className="h-4 w-4"
-        />
-        {CONTACT_EMAIL}
-      </a>
-      <div className="mt-10">
-        <SocialLinks
-          className="flex gap-4"
-          variant="footer"
-        />
+      <div className="site-container">
+        <div className="surface-vellum flex flex-wrap items-center justify-between gap-6 border-2 border-rule p-[clamp(24px,4vw,44px)]">
+          <div>
+            <h2 className="mb-2 font-archivo text-[clamp(26px,3vw,38px)] font-black uppercase tracking-[-0.02em] text-foreground">
+              {CONTACT_TITLE}
+            </h2>
+            <p className="m-0 text-ink-muted">
+              {CONTACT_TEXT}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-start gap-3">
+            <a
+              className="btn btn-primary"
+              href={`mailto:${CONTACT_EMAIL}`}
+            >
+              {CONTACT_EMAIL}
+            </a>
+            <CopyEmailButton />
+          </div>
+        </div>
       </div>
-    </PageSection>
+    </section>
   );
 };
 
